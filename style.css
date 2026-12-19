@@ -70,7 +70,11 @@ body.menu-on{overflow:hidden}
 /* ---------- hero em tela cheia ---------- */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
 .hero-bg{position:absolute;inset:0;z-index:-2}
-.hero-bg img{width:100%;height:115%;object-fit:cover;object-position:50% 30%;will-change:transform}
+.hero-bg{overflow:hidden}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+/* vídeo em loop por cima da foto; aparece suave quando começa a tocar (.video-on) */
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity 1.2s ease}
+.video-on .hero-video{opacity:1}
 /* degradê escuro para o texto ficar legível */
 .hero-shade{position:absolute;inset:0;z-index:-1;background:
   linear-gradient(180deg,rgba(12,10,8,.55) 0%,rgba(12,10,8,.1) 28%,rgba(12,10,8,.55) 58%,rgba(12,10,8,.96) 100%),
@@ -125,21 +129,7 @@ h1 em{font-weight:400}
 .step-n{display:block;font:italic 400 1.1rem var(--fd);color:var(--brass2);margin-bottom:8px}
 .step h3{font:400 clamp(2.4rem,9vw,4.6rem)/1 var(--fd);letter-spacing:-.01em}
 .step p{color:var(--mut);max-width:430px;margin-top:14px}
-.ritual-ui{display:none}
 
-/* modo fixo (computador, ativado pelo animacoes.js): as etapas se sobrepõem e trocam ao rolar */
-.ritual.pin{padding:0}
-.ritual.pin .ritual-in{position:relative;height:100vh;height:100svh}
-.ritual.pin .ritual-head{position:absolute;top:120px;left:0;z-index:2;margin:0;max-width:44%}
-.ritual.pin .steps{position:absolute;inset:0}
-.ritual.pin .step{position:absolute;inset:0;grid-template-columns:1fr 1.05fr;align-items:center;gap:70px;padding:96px 0 40px}
-.ritual.pin .step-t{align-self:end;padding-bottom:12vh}
-.ritual.pin .step-img{aspect-ratio:auto;height:calc(100svh - 150px);will-change:clip-path}
-.ritual.pin .step-img img{will-change:transform}
-.ritual.pin .ritual-ui{display:flex;align-items:center;gap:18px;position:absolute;left:0;bottom:6vh;z-index:2;font:600 .68rem var(--fb);letter-spacing:.28em;color:var(--mut)}
-.ritual-count b{color:var(--tx);font-weight:600}
-.ritual-bar{width:140px;height:1px;background:var(--line2);position:relative;overflow:hidden}
-.ritual-bar i{position:absolute;inset:0;background:var(--brass2);transform-origin:left;transform:scaleX(.25)}
 
 /* ---------- seções ---------- */
 .sec{padding:90px 0 20px}
@@ -291,7 +281,6 @@ dialog::backdrop{background:rgba(6,5,4,.75);backdrop-filter:blur(6px)}
   .cards{grid-template-columns:repeat(2,1fr)}
   .step{grid-template-columns:1fr 1fr;align-items:center;gap:44px}
   .step:nth-child(even) .step-img{order:2}
-  .ritual.pin .step-img{order:2}
   .bento{grid-auto-rows:220px;gap:14px}
   .bar-ic{display:grid}
   .bar-in{padding-left:9px}
@@ -341,6 +330,11 @@ dialog::backdrop{background:rgba(6,5,4,.75);backdrop-filter:blur(6px)}
   .bento{grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:16px}
 
   .loc{grid-template-columns:1fr 1.2fr;gap:16px}
+  /* ritual no computador: etapas alternadas, foto quadrada */
+  .ritual{padding-top:130px}
+  .steps{gap:110px}
+  .step{gap:90px}
+  .step-img{aspect-ratio:1}
   .panel{padding:36px}
   .map{min-height:460px}
   .insta{grid-template-columns:1fr 1fr;gap:50px;padding:54px}
