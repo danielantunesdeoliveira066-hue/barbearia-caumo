@@ -33,7 +33,10 @@
     video.muted=true;video.defaultMuted=true;video.playsInline=true;
     video.setAttribute("muted","");video.setAttribute("playsinline","");video.setAttribute("autoplay","");
     video.preload="auto";
-    video.src=innerWidth<700?"img/hero-loop-540.mp4":"img/hero-loop.mp4"; // celular baixa a versão menor
+    // tela em pé (celular/tablet) usa o vídeo vertical; tela deitada (computador) o horizontal
+    const emPe=matchMedia("(orientation: portrait)").matches;
+    video.poster=emPe?"img/tratadas/hero-close-v.webp":"img/tratadas/hero-close.webp";
+    video.src=emPe?"img/hero-close-v.mp4":"img/hero-close.mp4";
     video.addEventListener("loadedmetadata",()=>{video.playbackRate=.85}); // um pouco mais lento, mais elegante
     video.addEventListener("playing",()=>html.classList.add("video-on"),{once:true});
 

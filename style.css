@@ -71,15 +71,22 @@ body.menu-on{overflow:hidden}
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
 .hero-bg{position:absolute;inset:0;z-index:-2}
 .hero-bg{overflow:hidden}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero-bg picture{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 /* vídeo em loop por cima da foto; aparece suave quando começa a tocar (.video-on) */
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity 1.2s ease}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;transition:opacity 1.2s ease}
 .video-on .hero-video{opacity:1}
 /* degradê escuro para o texto ficar legível */
 .hero-shade{position:absolute;inset:0;z-index:-1;background:
-  linear-gradient(180deg,rgba(12,10,8,.55) 0%,rgba(12,10,8,.1) 28%,rgba(12,10,8,.55) 58%,rgba(12,10,8,.96) 100%),
-  linear-gradient(90deg,rgba(12,10,8,.55),rgba(12,10,8,0) 70%)}
-.hero-copy{padding:130px 0 96px}
+  linear-gradient(180deg,rgba(12,10,8,.6) 0%,rgba(12,10,8,.45) 40%,rgba(12,10,8,.08) 62%,rgba(12,10,8,.1) 85%,rgba(12,10,8,.85) 100%),
+  linear-gradient(90deg,rgba(12,10,8,.35),rgba(12,10,8,0) 70%)}
+/* celular: texto na parte de cima, mãos com a máquina livres embaixo */
+.hero{align-items:flex-start}
+.hero-copy{padding:112px 0 40px}
+/* sombra suave: mantém o texto legível sem escurecer o vídeo */
+.hero-copy{text-shadow:0 2px 24px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.35)}
+.hero-copy .btn{text-shadow:none}
+
 .hero .eyebrow{color:rgba(243,236,225,.8);margin-bottom:22px}
 h1{font:400 clamp(3.4rem,14vw,8rem)/.92 var(--fd);letter-spacing:-.02em}
 h1 .h1-l{display:inline-block}
@@ -307,12 +314,11 @@ dialog::backdrop{background:rgba(6,5,4,.75);backdrop-filter:blur(6px)}
 
   .hero{align-items:center}
   .hero-copy{padding:140px 0 110px}
-  /* no computador a foto ocupa a direita e funde no preto à esquerda, para o título não cobrir os rostos */
-  .hero-bg{left:30%}
-  .hero-bg img{object-position:50% 30%}
+  /* no computador o vídeo ocupa a tela toda, escurecido da esquerda para a direita (como a referência) */
   .hero-shade{background:
-    linear-gradient(180deg,rgba(12,10,8,.55) 0%,rgba(12,10,8,0) 25%,rgba(12,10,8,0) 70%,rgba(12,10,8,.95) 100%),
-    linear-gradient(90deg,var(--bg) 0%,var(--bg) 30%,rgba(12,10,8,.75) 42%,rgba(12,10,8,.15) 62%,rgba(12,10,8,0) 80%)}
+    linear-gradient(180deg,rgba(12,10,8,.5) 0%,rgba(12,10,8,0) 22%,rgba(12,10,8,0) 70%,rgba(12,10,8,.9) 100%),
+    linear-gradient(90deg,rgba(12,10,8,.78) 0%,rgba(12,10,8,.5) 40%,rgba(12,10,8,.12) 75%,rgba(12,10,8,.05) 100%)}
+  h1{font-size:clamp(5rem,8.6vw,9.5rem)}
   h1 em.h1-l{display:block;padding-left:.6em}
   .lead{font-size:1.06rem}
   .scroll-hint{display:block}

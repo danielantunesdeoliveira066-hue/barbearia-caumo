@@ -17,7 +17,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/tratadas/hero.webp" imagesrcset="img/tratadas/hero-800.webp 800w, img/tratadas/hero.webp 1400w" imagesizes="100vw">
+<link rel="preload" as="image" href="img/tratadas/hero-close-v.webp" media="(orientation: portrait)">
+<link rel="preload" as="image" href="img/tratadas/hero-close.webp" media="(orientation: landscape)">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Barbearia Caumo","description":"Barbearia especializada em consultoria visagista de cadeira, cortes modernos e clássicos, barba, acabamento e cuidados masculinos.","address":{"@type":"PostalAddress","streetAddress":"Av. Pres. Vargas, 511","addressLocality":"Constantina","addressRegion":"RS","postalCode":"99680-000","addressCountry":"BR"},"hasMap":"https://maps.app.goo.gl/mtKi4YGc2hCREo1LA","sameAs":["https://www.instagram.com/caumobarbearia"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"13:30","closes":"19:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"12:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"13:30","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:30","closes":"12:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"13:30","closes":"17:00"}]}</script>
 <!-- marca a página para animar (só se o visitante não pediu menos movimento) -->
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("anim")</script>
@@ -59,9 +60,13 @@
   <!-- HERO em tela cheia -->
   <section class="hero" id="inicio">
     <div class="hero-bg" aria-hidden="true">
-      <img src="img/tratadas/hero.webp" srcset="img/tratadas/hero-800.webp 800w, img/tratadas/hero.webp 1400w" sizes="100vw" width="1400" height="1761" alt="" fetchpriority="high" decoding="async">
-      <!-- vídeo em loop (sem som); o animacoes.js escolhe o tamanho e dá o play -->
-      <video class="hero-video" autoplay muted loop playsinline preload="none" poster="img/tratadas/hero.webp"></video>
+      <!-- capa: primeiro quadro do vídeo (vertical para tela em pé, horizontal para tela deitada) -->
+      <picture>
+        <source media="(orientation: portrait)" srcset="img/tratadas/hero-close-v.webp" width="540" height="968">
+        <img src="img/tratadas/hero-close.webp" width="1284" height="716" alt="" fetchpriority="high" decoding="async">
+      </picture>
+      <!-- vídeo em loop (sem som); o animacoes.js escolhe a versão e dá o play -->
+      <video class="hero-video" autoplay muted loop playsinline preload="none"></video>
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
 
