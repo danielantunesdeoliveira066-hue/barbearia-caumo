@@ -112,6 +112,35 @@ h1 em{font-weight:400}
 .track i{font-style:normal;font-size:.6em;color:var(--brass)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
+/* ---------- o ritual ---------- */
+/* padrão (celular / sem animação): lista de etapas, foto + texto */
+.ritual{padding:90px 0 10px}
+.ritual-head{margin-bottom:44px}
+.ritual-head .eyebrow{margin-bottom:16px}
+.steps{list-style:none;display:grid;gap:64px}
+.step{display:grid;gap:22px}
+.step-img{position:relative;overflow:hidden;border-radius:var(--r);aspect-ratio:4/5;background:var(--bg2)}
+.step-img img{width:100%;height:100%;object-fit:cover}
+.step:nth-child(2) .step-img img{object-position:30% 50%}
+.step-n{display:block;font:italic 400 1.1rem var(--fd);color:var(--brass2);margin-bottom:8px}
+.step h3{font:400 clamp(2.4rem,9vw,4.6rem)/1 var(--fd);letter-spacing:-.01em}
+.step p{color:var(--mut);max-width:430px;margin-top:14px}
+.ritual-ui{display:none}
+
+/* modo fixo (computador, ativado pelo animacoes.js): as etapas se sobrepõem e trocam ao rolar */
+.ritual.pin{padding:0}
+.ritual.pin .ritual-in{position:relative;height:100vh;height:100svh}
+.ritual.pin .ritual-head{position:absolute;top:120px;left:0;z-index:2;margin:0;max-width:44%}
+.ritual.pin .steps{position:absolute;inset:0}
+.ritual.pin .step{position:absolute;inset:0;grid-template-columns:1fr 1.05fr;align-items:center;gap:70px;padding:96px 0 40px}
+.ritual.pin .step-t{align-self:end;padding-bottom:12vh}
+.ritual.pin .step-img{aspect-ratio:auto;height:calc(100svh - 150px);will-change:clip-path}
+.ritual.pin .step-img img{will-change:transform}
+.ritual.pin .ritual-ui{display:flex;align-items:center;gap:18px;position:absolute;left:0;bottom:6vh;z-index:2;font:600 .68rem var(--fb);letter-spacing:.28em;color:var(--mut)}
+.ritual-count b{color:var(--tx);font-weight:600}
+.ritual-bar{width:140px;height:1px;background:var(--line2);position:relative;overflow:hidden}
+.ritual-bar i{position:absolute;inset:0;background:var(--brass2);transform-origin:left;transform:scaleX(.25)}
+
 /* ---------- seções ---------- */
 .sec{padding:90px 0 20px}
 .sec-h{display:flex;flex-direction:column;gap:18px;margin-bottom:40px}
@@ -260,6 +289,9 @@ dialog::backdrop{background:rgba(6,5,4,.75);backdrop-filter:blur(6px)}
   .stats div+div{border-left:1px solid var(--line);padding-left:24px}
   .stats dd{font-size:2.4rem}
   .cards{grid-template-columns:repeat(2,1fr)}
+  .step{grid-template-columns:1fr 1fr;align-items:center;gap:44px}
+  .step:nth-child(even) .step-img{order:2}
+  .ritual.pin .step-img{order:2}
   .bento{grid-auto-rows:220px;gap:14px}
   .bar-ic{display:grid}
   .bar-in{padding-left:9px}
