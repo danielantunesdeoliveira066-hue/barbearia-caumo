@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Barbearia Caumo — Constantina, RS | Agende seu horário</title>
 <meta name="description" content="Barbearia em Constantina, RS: consultoria visagista, cortes modernos e clássicos, barba e acabamento. Escolha o serviço e agende pelo WhatsApp.">
-<meta name="theme-color" content="#07070a">
+<meta name="theme-color" content="#0c0a08">
 <meta property="og:title" content="Barbearia Caumo — Constantina, RS">
 <meta property="og:description" content="Escolha o serviço, o dia e o horário. Confirmação pelo WhatsApp.">
 <meta property="og:type" content="website">
@@ -16,110 +16,132 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/tratadas/hero.webp" imagesrcset="img/tratadas/hero-800.webp 800w, img/tratadas/hero.webp 1400w" imagesizes="100vw">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Barbearia Caumo","description":"Barbearia especializada em consultoria visagista de cadeira, cortes modernos e clássicos, barba, acabamento e cuidados masculinos.","address":{"@type":"PostalAddress","streetAddress":"Av. Pres. Vargas, 511","addressLocality":"Constantina","addressRegion":"RS","postalCode":"99680-000","addressCountry":"BR"},"hasMap":"https://maps.app.goo.gl/mtKi4YGc2hCREo1LA","sameAs":["https://www.instagram.com/caumobarbearia"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"13:30","closes":"19:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"12:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"13:30","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:30","closes":"12:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"13:30","closes":"17:00"}]}</script>
+<!-- marca a página para animar (só se o visitante não pediu menos movimento) -->
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("anim")</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="bg" aria-hidden="true"><div class="grid"></div><div class="orb o1"></div><div class="orb o2"></div><div class="noise"></div></div>
 
+<!-- CABEÇALHO -->
 <header class="top" id="top">
   <div class="w nav">
     <a class="brand" href="#inicio" aria-label="Barbearia Caumo — início">
-      <svg class="logo" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true"><g fill="currentColor"><rect x="22" y="7" width="20" height="17" rx="2"/><rect x="22" y="19" width="20" height="3" class="band"/><ellipse cx="32" cy="24.5" rx="17" ry="3"/><text x="33" y="59" font-family="Georgia,'Times New Roman',serif" font-size="40" font-weight="700" text-anchor="middle">C</text></g></svg>
-      <span>CAUMO<small>Imagem masculina</small></span>
+      <svg class="logo" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><g fill="currentColor"><rect x="22" y="7" width="20" height="17" rx="2"/><rect x="22" y="19" width="20" height="3" class="band"/><ellipse cx="32" cy="24.5" rx="17" ry="3"/><text x="33" y="59" font-family="Georgia,'Times New Roman',serif" font-size="40" font-weight="700" text-anchor="middle">C</text></g></svg>
+      <span class="brand-t">Caumo<small>Imagem masculina</small></span>
     </a>
-    <nav class="links" aria-label="Seções">
+
+    <!-- menu do computador -->
+    <nav class="menu" aria-label="Seções">
       <a href="#servicos">Serviços</a>
       <a href="#espaco">O espaço</a>
+      <a href="#hours">Horários</a>
       <a href="#local">Como chegar</a>
     </nav>
-    <div class="status" id="st"><i class="dot"></i><span>—</span></div>
+
+    <a class="btn light nav-cta" href="#servicos">Agendar horário</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span></button>
   </div>
 </header>
 
+<!-- menu do celular (painel aberto pelo botão hambúrguer) -->
+<nav class="mmenu" id="mmenu" aria-label="Seções">
+  <a href="#servicos">Serviços</a>
+  <a href="#espaco">O espaço</a>
+  <a href="#hours">Horários</a>
+  <a href="#local">Como chegar</a>
+  <a class="btn light menu-cta" href="#servicos">Agendar horário</a>
+</nav>
+
 <main>
-  <!-- HERO -->
-  <section class="hero w" id="inicio">
-    <div class="hero-copy">
-      <p class="kicker reveal"><span class="mono">[ 01 ]</span> Imagem masculina · Constantina, RS</p>
-      <h1 class="reveal">Tudo<br><span class="grad">comunica.</span></h1>
-      <p class="lead reveal"><strong>O que a tua imagem está comunicando?</strong> O espelho é só o começo: escolha o serviço, o dia e o horário, e a experiência continua no WhatsApp.</p>
-      <div class="cta reveal">
-        <a class="btn primary" href="#servicos">Agendar agora <span aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="#espaco">Ver o espaço</a>
+  <!-- HERO em tela cheia -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="img/tratadas/hero.webp" srcset="img/tratadas/hero-800.webp 800w, img/tratadas/hero.webp 1400w" sizes="100vw" width="1400" height="1761" alt="" fetchpriority="high" decoding="async">
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+
+    <div class="w hero-copy">
+      <p class="eyebrow" data-hero><span class="line" aria-hidden="true"></span>Imagem masculina · Constantina, RS
+        <span class="status" id="st"><i class="dot"></i><span>—</span></span>
+      </p>
+      <h1 data-hero><span class="h1-l">Tudo</span> <em class="h1-l">comunica.</em></h1>
+      <p class="lead" data-hero><strong>O que a tua imagem está comunicando?</strong> O espelho é só o começo: escolha o serviço, o dia e o horário, e a experiência continua no WhatsApp.</p>
+      <div class="cta" data-hero>
+        <a class="btn light" href="#servicos">Agendar horário</a>
+        <a class="link-line" href="#espaco">Ver o espaço <span aria-hidden="true"></span></a>
       </div>
-      <dl class="stats reveal">
-        <div><dt>Consultoria</dt><dd>Visagismo</dd></div>
-        <div><dt>Agendamento</dt><dd>24/7</dd></div>
-        <div><dt>Confirmação</dt><dd>WhatsApp</dd></div>
-      </dl>
+      <p class="next" data-hero><span class="pulse" aria-hidden="true"></span><b id="heroNext">Horários disponíveis hoje</b></p>
     </div>
 
-    <figure class="hero-media reveal">
-      <div class="frame">
-        <img src="img/hero.webp" width="760" height="956" alt="Barbeiro da Caumo cortando o cabelo de um cliente sorrindo" fetchpriority="high" decoding="async">
-        <span class="scan" aria-hidden="true"></span>
-        <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-      </div>
-      <div class="chip-float f1"><span class="mono">Visagismo</span><b>Consultoria na cadeira</b></div>
-      <div class="chip-float f2"><span class="pulse"></span><b id="heroNext">Horários disponíveis hoje</b></div>
-    </figure>
+    <a class="scroll-hint" href="#sobre" aria-label="Rolar para baixo"><span></span></a>
   </section>
 
-  <!-- MARQUEE -->
+  <!-- DESTAQUES -->
+  <section class="w intro" id="sobre" aria-label="Destaques">
+    <p class="intro-t" data-reveal>Consultoria visagista na cadeira, cortes <em>modernos e clássicos</em>, barba e acabamento — no detalhe.</p>
+    <dl class="stats">
+      <div data-reveal><dt>Consultoria</dt><dd>Visagismo</dd></div>
+      <div data-reveal><dt>Agendamento</dt><dd>24/7</dd></div>
+      <div data-reveal><dt>Confirmação</dt><dd>WhatsApp</dd></div>
+    </dl>
+  </section>
+
+  <!-- FAIXA -->
   <div class="marquee" aria-hidden="true"><div class="track">
-    <span>Corte social</span><span>✦</span><span>Degradê</span><span>✦</span><span>Barba completa</span><span>✦</span><span>Pigmentação</span><span>✦</span><span>Sobrancelha</span><span>✦</span><span>Toalha quente</span><span>✦</span>
-    <span>Corte social</span><span>✦</span><span>Degradê</span><span>✦</span><span>Barba completa</span><span>✦</span><span>Pigmentação</span><span>✦</span><span>Sobrancelha</span><span>✦</span><span>Toalha quente</span><span>✦</span>
+    <span>Corte social</span><i>✦</i><span>Degradê</span><i>✦</i><span>Barba completa</span><i>✦</i><span>Pigmentação</span><i>✦</i><span>Sobrancelha</span><i>✦</i><span>Toalha quente</span><i>✦</i>
+    <span>Corte social</span><i>✦</i><span>Degradê</span><i>✦</i><span>Barba completa</span><i>✦</i><span>Pigmentação</span><i>✦</i><span>Sobrancelha</span><i>✦</i><span>Toalha quente</span><i>✦</i>
   </div></div>
 
-  <!-- SERVIÇOS -->
+  <!-- SERVIÇOS (cards criados pelo script.js) -->
   <section class="w sec" id="servicos">
-    <div class="sec-h reveal">
+    <div class="sec-h">
       <div>
-        <p class="kicker"><span class="mono">[ 02 ]</span> Menu</p>
-        <h2>Serviços</h2>
+        <p class="eyebrow" data-reveal><span class="line" aria-hidden="true"></span>01 · Menu</p>
+        <h2 data-reveal>Serviços &amp; <em>valores</em></h2>
       </div>
-      <p class="sub">Toque para selecionar um ou mais serviços. O total e a duração aparecem na barra abaixo.</p>
+      <p class="sub" data-reveal>Toque para selecionar um ou mais serviços. O total e a duração aparecem na barra abaixo.</p>
     </div>
-    <div class="tabs reveal" id="tabs" role="group" aria-label="Categorias"></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Categorias"></div>
     <div class="cards" id="list"></div>
-    <noscript><p>Para agendar, fale com a gente pelo WhatsApp.</p><a class="btn primary" href="https://wa.me/5555996899568?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio.">Agendar no WhatsApp</a></noscript>
+    <noscript><p>Para agendar, fale com a gente pelo WhatsApp.</p><a class="btn light" href="https://wa.me/5555996899568?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio.">Agendar no WhatsApp</a></noscript>
   </section>
 
-  <!-- ESPAÇO -->
+  <!-- ESPAÇO / GALERIA -->
   <section class="w sec" id="espaco" aria-label="O espaço">
-    <div class="sec-h reveal">
+    <div class="sec-h">
       <div>
-        <p class="kicker"><span class="mono">[ 03 ]</span> Ambiente</p>
-        <h2>O espaço</h2>
+        <p class="eyebrow" data-reveal><span class="line" aria-hidden="true"></span>02 · Ambiente</p>
+        <h2 data-reveal>O <em>espaço</em></h2>
       </div>
-      <p class="sub">Clássico no detalhe, moderno na técnica. Toque numa foto para ampliar.</p>
+      <p class="sub" data-reveal>Clássico no detalhe, moderno na técnica. Toque numa foto para ampliar.</p>
     </div>
     <div class="bento">
-      <button class="ph a reveal" data-i="0"><img loading="lazy" decoding="async" src="img/g1.webp" alt="Barbeiro fazendo degradê com vapor ao fundo"><span class="cap mono">01 / Degradê</span></button>
-      <button class="ph b reveal" data-i="1"><img loading="lazy" decoding="async" src="img/g2.webp" alt="Cliente com toalha quente no rosto"><span class="cap mono">02 / Toalha quente</span></button>
-      <button class="ph c reveal" data-i="2"><img loading="lazy" decoding="async" src="img/g3.webp" alt="Barbeiro de camisa Caumo na cadeira da barbearia"><span class="cap mono">03 / A cadeira</span></button>
-      <button class="ph d reveal" data-i="3"><img loading="lazy" decoding="async" src="img/g4.webp" alt="Cartão e produtos da Barbearia Caumo"><span class="cap mono">04 / Produtos</span></button>
-      <button class="ph e reveal" data-i="4"><img loading="lazy" decoding="async" src="img/g5.webp" alt="Navalha, tesoura e pente sobre madeira"><span class="cap mono">05 / Ferramentas</span></button>
+      <button class="ph a" data-i="0" data-reveal><img loading="lazy" decoding="async" src="img/tratadas/g1.webp" srcset="img/tratadas/g1-700.webp 700w, img/tratadas/g1.webp 1400w" sizes="(min-width:980px) 50vw, 100vw" width="1400" height="686" alt="Barbeiro fazendo degradê com vapor ao fundo" data-parallax><span class="cap">01 — Degradê</span></button>
+      <button class="ph b" data-i="1" data-reveal><img loading="lazy" decoding="async" src="img/tratadas/g2.webp" srcset="img/tratadas/g2-700.webp 700w, img/tratadas/g2.webp 1000w" sizes="(min-width:980px) 25vw, 50vw" width="1000" height="1258" alt="Cliente com toalha quente no rosto" data-parallax><span class="cap">02 — Toalha quente</span></button>
+      <button class="ph c" data-i="2" data-reveal><img loading="lazy" decoding="async" src="img/tratadas/g3.webp" srcset="img/tratadas/g3-700.webp 700w, img/tratadas/g3.webp 1000w" sizes="(min-width:980px) 25vw, 50vw" width="1000" height="1394" alt="Barbeiro de camisa Caumo na cadeira da barbearia" data-parallax><span class="cap">03 — A cadeira</span></button>
+      <button class="ph d" data-i="3" data-reveal><img loading="lazy" decoding="async" src="img/tratadas/g4.webp" srcset="img/tratadas/g4-700.webp 700w, img/tratadas/g4.webp 1000w" sizes="(min-width:980px) 50vw, 50vw" width="1000" height="1239" alt="Cartão e produtos da Barbearia Caumo" data-parallax><span class="cap">04 — Produtos</span></button>
+      <button class="ph e" data-i="4" data-reveal><img loading="lazy" decoding="async" src="img/tratadas/g5.webp" srcset="img/tratadas/g5-700.webp 700w, img/tratadas/g5.webp 1400w" sizes="(min-width:980px) 50vw, 100vw" width="1400" height="694" alt="Navalha, tesoura e pente sobre madeira" data-parallax><span class="cap">05 — Ferramentas</span></button>
     </div>
   </section>
 
-  <!-- LOCAL -->
+  <!-- LOCAL E HORÁRIOS -->
   <section class="w sec" id="local">
-    <div class="sec-h reveal">
+    <div class="sec-h">
       <div>
-        <p class="kicker"><span class="mono">[ 04 ]</span> Localização</p>
-        <h2>Como chegar</h2>
+        <p class="eyebrow" data-reveal><span class="line" aria-hidden="true"></span>03 · Localização</p>
+        <h2 data-reveal>Como <em>chegar</em></h2>
       </div>
     </div>
     <div class="loc">
-      <div class="panel reveal">
+      <div class="panel" data-reveal>
         <div class="addr">
-          <span class="mono lbl">Endereço</span>
+          <span class="lbl">Endereço</span>
           <p>Av. Pres. Vargas, 511<br><span>Constantina, RS · 99680-000</span></p>
         </div>
-        <div class="mono lbl">Horários</div>
+        <span class="lbl">Horários</span>
         <ul class="hours" id="hours">
           <li data-d="1"><span>Segunda</span><b>13h30 – 19h30</b></li>
           <li data-d="2,3,4,5"><span>Terça a sexta</span><b>09h – 12h<br>13h30 – 20h</b></li>
@@ -127,34 +149,39 @@
           <li data-d="0"><span>Domingo</span><b class="off">Fechado</b></li>
         </ul>
         <div class="acts">
-          <a class="btn primary" target="_blank" rel="noopener" href="https://maps.app.goo.gl/mtKi4YGc2hCREo1LA">Abrir no mapa</a>
+          <a class="btn light" target="_blank" rel="noopener" href="https://maps.app.goo.gl/mtKi4YGc2hCREo1LA">Abrir no mapa</a>
           <a class="btn ghost wa" href="#" data-m="Olá! Tenho uma dúvida.">Tirar dúvida</a>
           <a class="btn ghost" target="_blank" rel="noopener" href="https://www.instagram.com/caumobarbearia">Instagram</a>
         </div>
       </div>
-      <div class="map reveal">
+      <div class="map" data-reveal>
         <iframe title="Mapa da Barbearia Caumo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Av.%20Pres.%20Vargas%2C%20511%2C%20Constantina%20RS&z=16&output=embed"></iframe>
-        <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
       </div>
     </div>
   </section>
+
   <!-- INSTAGRAM -->
   <section class="w sec" aria-label="Instagram">
-    <a class="insta reveal" target="_blank" rel="noopener" href="https://www.instagram.com/caumobarbearia">
+    <a class="insta" target="_blank" rel="noopener" href="https://www.instagram.com/caumobarbearia" data-reveal>
       <div class="insta-t">
-        <p class="kicker"><span class="mono">[ 05 ]</span> Instagram</p>
-        <h2>O espelho é só<br><span class="grad">o começo.</span></h2>
+        <p class="eyebrow"><span class="line" aria-hidden="true"></span>04 · Instagram</p>
+        <h2>O espelho é só <em>o começo.</em></h2>
         <p class="sub">Cortes, bastidores e transformações. Acompanhe a Caumo no Instagram.</p>
-        <span class="btn primary">@caumobarbearia ↗</span>
+        <span class="btn light">@caumobarbearia ↗</span>
       </div>
-      <div class="insta-g" aria-hidden="true"><img loading="lazy" src="img/g1.webp" alt=""><img loading="lazy" src="img/g3.webp" alt=""><img loading="lazy" src="img/g2.webp" alt=""><img loading="lazy" src="img/hero.webp" alt=""></div>
+      <div class="insta-g" aria-hidden="true">
+        <img loading="lazy" decoding="async" src="img/tratadas/g1-700.webp" width="700" height="343" alt="">
+        <img loading="lazy" decoding="async" src="img/tratadas/g3-700.webp" width="700" height="976" alt="">
+        <img loading="lazy" decoding="async" src="img/tratadas/g2-700.webp" width="700" height="881" alt="">
+        <img loading="lazy" decoding="async" src="img/tratadas/hero-800.webp" width="800" height="1006" alt="">
+      </div>
     </a>
   </section>
 </main>
 
 <footer class="foot">
   <div class="w">
-    <div class="foot-big" aria-hidden="true">CAUMO</div>
+    <div class="foot-big" aria-hidden="true">Caumo</div>
     <div class="foot-row">
       <span>© 2026 Caumo · Imagem masculina · Constantina, RS · <em>Tudo comunica.</em></span>
       <a target="_blank" rel="noopener" href="https://www.instagram.com/caumobarbearia">@caumobarbearia ↗</a>
@@ -162,26 +189,31 @@
   </div>
 </footer>
 
-<!-- Barra de agendamento -->
+<!-- Barra de agendamento (usada pelo script.js) -->
 <div class="bar" role="region" aria-label="Resumo do agendamento"><div class="bar-in">
   <div class="bar-ic" aria-hidden="true"><span id="cnt">0</span></div>
   <div aria-live="polite" class="bar-t"><b id="tot">Escolha um serviço</b><span id="meta">Toque em um serviço acima</span></div>
-  <button class="btn primary" id="go">Agendar</button>
+  <button class="btn light" id="go">Agendar</button>
 </div></div>
 
-<!-- Modal de dia e horário -->
+<!-- Modal de dia e horário (usado pelo script.js) -->
 <dialog id="sh" aria-labelledby="sht"><div class="sh">
-  <div class="sh-h"><div><span class="mono lbl">Passo 2 de 2</span><h3 id="sht">Dia e horário</h3></div><button class="x" id="cl" aria-label="Fechar">✕</button></div>
-  <div><p class="lbl mono">Dia</p><div class="days" id="days"></div></div>
-  <div><p class="lbl mono">Horário</p><div class="slots" id="slots"></div></div>
-  <div><p class="lbl mono">Seu nome</p><input id="nm" autocomplete="name" placeholder="Como podemos te chamar?"></div>
+  <div class="sh-h"><div><span class="lbl">Passo 2 de 2</span><h3 id="sht">Dia e horário</h3></div><button class="x" id="cl" aria-label="Fechar">✕</button></div>
+  <div><p class="lbl">Dia</p><div class="days" id="days"></div></div>
+  <div><p class="lbl">Horário</p><div class="slots" id="slots"></div></div>
+  <div><p class="lbl">Seu nome</p><input id="nm" autocomplete="name" placeholder="Como podemos te chamar?"></div>
   <div class="sum"><span id="sv"></span><b id="sp"></b></div>
-  <button class="btn primary full" id="ok" disabled>Confirmar pelo WhatsApp</button>
+  <button class="btn light full" id="ok" disabled>Confirmar pelo WhatsApp</button>
 </div></dialog>
 
-<!-- Lightbox -->
+<!-- Lightbox da galeria -->
 <dialog id="lb" aria-label="Foto ampliada"><button class="x" id="lbx" aria-label="Fechar">✕</button><button class="nav-b prev" id="lbp" aria-label="Anterior">←</button><img id="lbi" alt=""><button class="nav-b next" id="lbn" aria-label="Próxima">→</button></dialog>
 
+<!-- lógica do agendamento (não alterada) -->
 <script src="script.js"></script>
+<!-- GSAP + ScrollTrigger (CDN) e animações/menu -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="animacoes.js" defer></script>
 </body>
 </html>
