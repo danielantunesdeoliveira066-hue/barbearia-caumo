@@ -29,11 +29,27 @@
   const video=document.querySelector(".hero-video");
   const economia=navigator.connection&&navigator.connection.saveData;
   if(video&&!poucoMovimento&&!economia){
+    // iPhone/Safari só toca sozinho se o vídeo estiver mudo e "inline"
+    video.muted=true;video.defaultMuted=true;video.playsInline=true;
+    video.setAttribute("muted","");video.setAttribute("playsinline","");video.setAttribute("autoplay","");
+    video.preload="auto";
     video.src=innerWidth<700?"img/hero-loop-540.mp4":"img/hero-loop.mp4"; // celular baixa a versão menor
-    video.playbackRate=.85;                                             // um pouco mais lento, mais elegante
+    video.addEventListener("loadedmetadata",()=>{video.playbackRate=.85}); // um pouco mais lento, mais elegante
     video.addEventListener("playing",()=>html.classList.add("video-on"),{once:true});
+
+    let naTela=true;
+    const tocar=()=>{if(naTela)video.play().catch(()=>esperarToque())};
+    // se o iPhone bloquear (ex.: Modo de Pouca Energia), começa no primeiro toque do cliente
+    // (rolar não conta como toque para o iPhone; por isso só toque, clique e teclado)
+    const gestos=["touchend","click","keydown"];let esperando=false;
+    function esperarToque(){
+      if(esperando)return;esperando=true;
+      const ir=()=>video.play().then(()=>{esperando=false;gestos.forEach(t=>removeEventListener(t,ir,true))}).catch(()=>{}); // continua esperando se falhar
+      gestos.forEach(t=>addEventListener(t,ir,{capture:true,passive:true}));
+    }
+    tocar();
     // só toca quando o hero está na tela (economiza bateria)
-    new IntersectionObserver(([e])=>{e.isIntersecting?video.play().catch(()=>{}):video.pause()}).observe(video);
+    new IntersectionObserver(([e])=>{naTela=e.isIntersecting;naTela?tocar():video.pause()}).observe(video);
   }
 
   /* ---------- animações ---------- */
